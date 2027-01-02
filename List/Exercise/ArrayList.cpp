@@ -26,30 +26,40 @@ using namespace std;
 // Bài 1: Trả về tổng các phần tử. Mảng rỗng (n = 0) thì tổng là 0.
 // VD: [1, 2, 3] -> 6
 int sumArray(const int arr[], int n) {
-    // TODO
-    return 0;
+    int sum = 0;
+    for (int i = 0; i < n; i++){
+        sum += arr[i];
+    }
+    return sum;
 }
 
 // Bài 2: Trả về giá trị lớn nhất. Đề đảm bảo n >= 1.
 // VD: [-5, -2, -9] -> -2
 // Chú ý: khởi tạo max = 0 sẽ sai khi mảng toàn số âm.
 int findMax(const int arr[], int n) {
-    // TODO
-    return 0;
+    int best = INT_MIN;
+    for (int i = 0; i < n; i++){
+        if (arr[i] >= best) best = arr[i];
+    }
+    return best;
 }
 
 // Bài 3: Trả về chỉ số ĐẦU TIÊN có giá trị bằng value, không có thì trả về -1.
 // VD: [4, 7, 7], value = 7 -> 1
 int linearSearch(const int arr[], int n, int value) {
-    // TODO
-    return -2;
+    for (int i = 0; i < n; i++){
+        if (arr[i] == value) return i;
+    }
+    return -1;
 }
 
 // Bài 4: Đảo ngược mảng ngay trên mảng đó, không tạo mảng phụ.
 // VD: [1, 2, 3, 4] -> [4, 3, 2, 1]
 // Gợi ý: hai chỉ số left và right đi dần vào giữa.
 void reverseArray(int arr[], int n) {
-    // TODO
+    for (int left = 0, right = n - 1; left < (n-1)/2, right > (n-1)/2; left++, right--){
+        swap(arr[left], arr[right]);
+    }
 }
 
 // Bài 5: Chèn value vào vị trí pos (0 <= pos <= n), rồi tăng n.
