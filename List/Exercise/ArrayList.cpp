@@ -67,7 +67,14 @@ void reverseArray(int arr[], int n) {
 // VD: [1, 2, 4], pos = 2, value = 3 -> [1, 2, 3, 4]
 // Gợi ý: dời phần tử sang phải, nghĩ xem phải dời từ đầu hay từ cuối.
 bool insertAt(int arr[], int& n, int capacity, int pos, int value) {
-    // TODO
+    if (pos >= 0 && pos <= n && n < capacity){
+        n += 1;
+        for(int i = n - 1; i > pos ; i--){
+            arr[i] = arr[i - 1];
+        }
+        arr[pos] = value;
+        return true;
+    }
     return false;
 }
 
@@ -75,7 +82,13 @@ bool insertAt(int arr[], int& n, int capacity, int pos, int value) {
 // Trả về false và không thay đổi gì nếu pos sai.
 // VD: [1, 2, 3], pos = 0 -> [2, 3]
 bool removeAt(int arr[], int& n, int pos) {
-    // TODO
+    if (pos >= 0 && pos < n){
+        for(int i = pos + 1; i < n; i++){
+            arr[i - 1] = arr[i];
+        }
+        n = n - 1;
+        return true;
+    }
     return false;
 }
 
@@ -83,15 +96,22 @@ bool removeAt(int arr[], int& n, int pos) {
 // VD: [0, 1, 0, 3, 12] -> [1, 3, 12, 0, 0]
 // Gợi ý: một biến đánh dấu vị trí sẽ ghi số khác 0 tiếp theo.
 void moveZeros(int arr[], int n) {
-    // TODO
+    
 }
 
 // Bài 8: Mảng đã sắp xếp tăng dần. Xóa phần tử trùng, trả về số phần tử còn lại.
 // VD: [1, 1, 2, 3, 3] -> [1, 2, 3], trả về 3
 // Gợi ý: các phần tử trùng nhau luôn đứng cạnh nhau.
 int removeDuplicates(int arr[], int n) {
-    // TODO
-    return n;
+    if (n == 0) return 0;
+    int write = 0;
+    for (int i = 1; i < n; i++){
+        if(arr[write] != arr[i]){
+            write++;
+            arr[write] = arr[i];
+        }
+    }
+    return write + 1;
 }
 
 // Bài 9: Trộn hai mảng đã sắp xếp tăng dần thành mảng result cũng tăng dần.
